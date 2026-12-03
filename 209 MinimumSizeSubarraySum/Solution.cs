@@ -9,13 +9,16 @@ public class Solution {
             sum += nums[r];
             while(sum >= target)
             {
-                size = Math.Min(size, r - l + 1);
+                var curSize = r-l+1;
+                size = Math.Min(size, curSize);
                 sum -= nums[l];
                 l++;
             }
             r++;
         }
-        return size==int.MaxValue ? 0 : size;
+        return size==int.MaxValue //not changed
+                    ? 0
+                    : size;
     }
 
     static void Main()

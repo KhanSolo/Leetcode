@@ -1,13 +1,10 @@
-﻿
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 public class RandomizedSet {
 
     private readonly List<int> list = new();
     private readonly Dictionary<int, int> map = new();
     private readonly Random random = new();
-
-    public RandomizedSet() {}
     
     public bool Insert(int val) {
         if(map.TryGetValue(val, out _)) return false;        

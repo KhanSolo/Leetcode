@@ -1,20 +1,15 @@
 ﻿using System.Diagnostics;
 
 public class Solution {
+
     public int NumJewelsInStones(string jewels, string stones) {
-        var set = jewels.ToCharArray().ToHashSet();
-        var map = new Dictionary<char, int>();
-        foreach(char ch in stones)
+        HashSet<char> set = [.. jewels];
+        int count=0;
+        foreach(var ch in stones)
         {
-            if(map.TryGetValue(ch, out var count))  map[ch] = ++count;
-            else map[ch] = 1;
+            if(set.Contains(ch)) count++;
         }
-        int totalCount = 0;
-        foreach(var pair in map)
-        {
-            if(set.Contains(pair.Key)) totalCount += pair.Value;
-        }
-        return totalCount;
+        return count;
     }
 
     static void Main() {

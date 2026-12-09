@@ -41,7 +41,7 @@ public class Solution {
 
     private void Assert(int[] input, int del, int[] expected)
     {
-        var head = CreateLinkedList(input);
+        var head = ToList(input);
         var result = RemoveElements(head, del);
         var actual = ToArray(result);
         AssertEqual(actual, expected);
@@ -77,17 +77,16 @@ public class Solution {
         }
     }
 
-    private static ListNode CreateLinkedList(int[] input)
+    private ListNode? ToList(int[] arr)
     {
-        ListNode head = null!;
-        ListNode? prev = null;
-        for(int i=0; i<input.Length; i++)
+        var head = new ListNode(0); // dummy
+        var tail = head;
+        foreach(var val in arr)
         {
-            var node = new ListNode(input[i]);
-            if(i is 0) head = node;
-            if(prev is not null) prev.next = node;
-            prev = node;
+            var prev = tail;
+            tail = new(val);
+            prev.next = tail;
         }
-        return head;
+        return head.next;
     }
 }

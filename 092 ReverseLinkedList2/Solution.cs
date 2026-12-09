@@ -65,7 +65,7 @@ public class Solution {
 
     public void Assert(int[] input, int left, int right, int[] output)
     {
-        var head = CreateLinkedList(input);
+        var head = ToList(input);
 
         // act
         var result = ReverseBetween(head, left, right);
@@ -107,17 +107,16 @@ public class Solution {
         }
     }
 
-    private static ListNode CreateLinkedList(int[] input)
+    private ListNode? ToList(int[] arr)
     {
-        ListNode head = null!;
-        ListNode? prev = null;
-        for(int i=0; i<input.Length; i++)
+        var head = new ListNode(0); // dummy
+        var tail = head;
+        foreach(var val in arr)        
         {
-            var node = new ListNode(input[i]);
-            if(i is 0) head = node;
-            if(prev is not null) prev.next = node;
-            prev = node;
+            var prev = tail;
+            tail = new(val);
+            prev.next = tail;
         }
-        return head;
+        return head.next;
     }
 }
